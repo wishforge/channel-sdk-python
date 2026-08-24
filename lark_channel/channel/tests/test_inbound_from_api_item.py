@@ -1,4 +1,4 @@
-"""im/v1/messages list item 可归一化为 InboundMessage（供补拉重放）。"""
+"""im/v1/messages list items normalize to InboundMessage for backfill replay."""
 from __future__ import annotations
 
 import json
@@ -16,7 +16,7 @@ def _item(chat_id: str = "oc_group1", root_id: str | None = None) -> dict:
         "msg_type": "text",
         "content": json.dumps(
             {
-                "text": "@_user_1 帮我改登录页",
+                "text": "@_user_1 please fix the login page",
                 "mentions": [{"key": "@_user_1", "id": {"open_id": "ou_bot"}}],
             },
             ensure_ascii=False,
@@ -35,7 +35,7 @@ def test_inbound_from_api_item_group_text() -> None:
     assert msg.chat_type == "group"
     assert msg.sender_id == "ou_user"
     assert msg.sender_is_bot is False
-    assert "帮我改登录页" in msg.content_text
+    assert "please fix the login page" in msg.content_text
     assert msg.mentioned_bot is True
 
 

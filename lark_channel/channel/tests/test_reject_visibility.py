@@ -1,4 +1,4 @@
-"""dedupe 命中与 safety reject 必须留下 WARN 日志（此前静默）。"""
+"""Dedupe hits and safety rejects must leave WARN logs (previously silent)."""
 from __future__ import annotations
 
 import logging

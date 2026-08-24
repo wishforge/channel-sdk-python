@@ -1,4 +1,4 @@
-"""收到 WS 数据帧必须更新活动时间戳并在 INFO 输出 message_id/type。"""
+"""Inbound WS frames must update the activity timestamp and log at INFO."""
 from __future__ import annotations
 
 import logging

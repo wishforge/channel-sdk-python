@@ -3043,11 +3043,13 @@ class FeishuChannel:
         return await self._pipeline.normalize(message_event=message, sender=sender)
 
     def inbound_from_api_item(self, item: Dict[str, Any]) -> InboundMessage:
-        """把 ``im/v1/messages`` 列表项归一化为 InboundMessage（补拉对账用）。
+        """Normalize an ``im/v1/messages`` list item into an InboundMessage.
 
-        ``chat_type`` 按 chat_id 前缀判定（oc_=群 / ou_=单聊）；``mentioned_bot``
-        按 content.mentions 中是否出现当前 bot 的 open_id 判定；bot 身份未知时
-        保守为 False（群内非话题消息会被 mention 门控拦截，fail-closed）。
+        ``chat_type`` is derived from the chat_id prefix (``oc_``=group /
+        ``ou_``=p2p). ``mentioned_bot`` is True when content.mentions contains
+        the current bot's open_id; unknown bot identity conservatively yields
+        False (group non-topic messages are then blocked by the mention gate,
+        fail-closed).
         """
         from .types import Conversation, Identity
 
@@ -3067,7 +3069,7 @@ class FeishuChannel:
         if isinstance(content, str):
             try:
                 content = json.loads(content)
-            except Exception:  # noqa: BLE001 — 解析失败按纯文本处理
+            except Exception:  # noqa: BLE001 — unparsable content treated as plain text
                 content = {}
         if not isinstance(content, dict):
             content = {}

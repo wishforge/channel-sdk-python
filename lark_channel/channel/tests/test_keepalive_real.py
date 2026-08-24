@@ -1,4 +1,4 @@
-"""看门狗必须在「无活动 ≥ wake_threshold」时真实探测；连续失败触发重连并留日志。"""
+"""Watchdog must probe after inactivity, reconnect after failures, and log."""
 from __future__ import annotations
 
 import logging
@@ -36,13 +36,13 @@ async def test_watchdog_probes_after_inactivity_and_reconnects(caplog) -> None:
         config=_config(),
         probe=fake_probe,
         reconnect=fake_reconnect,
-        last_activity=lambda: 100.0,  # 最后活动在 900s 前
+        last_activity=lambda: 100.0,  # idle 900s (clock=1000)
         clock=lambda: now,
     )
 
     with caplog.at_level(logging.INFO):
-        await watchdog.run_once()  # 第 1 次失败
-        await watchdog.run_once()  # 第 2 次失败 → 重连
+        await watchdog.run_once()  # 1st probe failure
+        await watchdog.run_once()  # 2nd probe failure -> reconnect
 
     assert probes == [1_000.0, 1_000.0]
     assert reconnects == [1_000.0]
@@ -63,7 +63,7 @@ async def test_watchdog_skips_probe_when_activity_recent() -> None:
         config=_config(),
         probe=fake_probe,
         reconnect=lambda: None,
-        last_activity=lambda: 950.0,  # 50s 前有活动
+        last_activity=lambda: 950.0,  # activity 50s ago
         clock=lambda: now,
     )
 

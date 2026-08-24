@@ -192,7 +192,7 @@ async def test_keepalive_reconnects_after_wake_probe_failures():
         ),
         probe=lambda: False,
         reconnect=lambda: calls.append("reconnect"),
-        last_activity=lambda: 100.0,  # idle 900s（clock=1000）
+        last_activity=lambda: 100.0,  # idle 900s (clock=1000)
         clock=lambda: 1_000.0,
     )
     await watchdog.run_once()

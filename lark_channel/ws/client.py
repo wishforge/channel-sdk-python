@@ -226,11 +226,11 @@ class Client(object):
 
     @property
     def last_activity_at(self) -> float:
-        """最近一次收到任意 WS 帧的 monotonic 时间戳；0 表示尚未收到。"""
+        """Monotonic timestamp of the last received WS frame; 0 if none yet."""
         return self._last_activity_at
 
     async def probe_live(self, *, timeout: float) -> bool:
-        """True 当 ping/pong 往返在 timeout 内完成；连接缺失/超时返回 False。"""
+        """True when a ping/pong round-trip completes within timeout."""
         if self._conn is None:
             return False
         loop = asyncio.get_running_loop()
@@ -244,7 +244,7 @@ class Client(object):
         except asyncio.TimeoutError:
             logger.warning(self._fmt_log("probe_live timed out after %ss", timeout))
             return False
-        except Exception as e:  # noqa: BLE001 — probe 必须失败闭合
+        except Exception as e:  # noqa: BLE001 — probe must fail closed
             logger.warning(self._fmt_log("probe_live failed, err: {}", e))
             return False
         finally:
